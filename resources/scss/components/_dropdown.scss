@@ -1,0 +1,25 @@
+.dropdown-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + #{$space-2});
+  min-width: 10rem;
+  background: $color-card;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+  box-shadow: 0 8px 24px rgba(20, 34, 27, .08);
+  padding: $space-2;
+  display: none;
+  z-index: $z-dropdown;
+
+  &.is-open { display: block; }
+
+  a {
+    display: block;
+    padding: $space-2 $space-3;
+    font-size: $fs-sm;
+    border-radius: $radius-sm;
+    &:hover { background: $color-bg; }
+  }
+}
+
+.hide-sm { display: none; @include bp(md) { display: inline-block; } }

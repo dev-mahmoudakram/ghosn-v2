@@ -1,0 +1,75 @@
+.topbar {
+  height: $topbar-height;
+  background: $color-card;
+  border-bottom: 1px solid $color-line;
+  @include flex(center, space-between);
+  padding: 0 $space-4;
+  flex-shrink: 0;
+  z-index: $z-topbar;
+  gap: $space-3;
+
+  @include bp(md) { padding: 0 $space-6; }
+
+  &__menu-btn {
+    width: 2.25rem; height: 2.25rem;
+    border-radius: $radius-sm;
+    border: 1px solid $color-line;
+    @include flex(center, center);
+    color: $color-sub;
+
+    @include bp(md) { display: none; }
+  }
+
+  &__start,
+  &__end {
+    @include flex(center, flex-start, $space-3);
+    min-width: 0;
+  }
+
+  &__breadcrumb {
+    display: none;
+    @include flex(center, flex-start, $space-2);
+    font-size: $fs-xs;
+    color: $color-sub;
+
+    @include bp(md) { display: flex; }
+
+    .divider { width: 1px; height: 1.5rem; background: $color-line; margin: 0 $space-1; }
+    .current { color: $color-green; font-weight: 500; }
+  }
+
+  &__search {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    display: none;
+
+    @include bp(md) { display: flex; align-items: center; }
+
+    i { position: absolute; inset-inline-end: $space-3; color: $color-sub; font-size: $fs-sm; }
+
+    input {
+      width: 100%;
+      background: $color-bg;
+      border: 1px solid $color-line;
+      border-radius: $radius-sm;
+      padding: $space-2 $space-3;
+      padding-inline-end: 2.25rem;
+      font-size: $fs-sm;
+
+      &:focus { outline: none; border-color: $color-green; }
+      &::placeholder { color: $color-sub; }
+    }
+  }
+
+  &__icon-btn {
+    width: 2.25rem; height: 2.25rem;
+    border-radius: $radius-sm;
+    border: 1px solid $color-line;
+    @include flex(center, center);
+    color: $color-sub;
+    transition: background-color .15s;
+
+    &:hover { background: $color-bg; }
+  }
+}

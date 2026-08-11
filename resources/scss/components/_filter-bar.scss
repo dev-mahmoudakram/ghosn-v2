@@ -1,0 +1,32 @@
+.filter-bar {
+  @include flex(center, space-between, $space-4);
+  flex-wrap: wrap;
+  margin-bottom: $space-6;
+
+  &__search-group {
+    @include flex(center, flex-start, $space-3);
+    flex: 1;
+    min-width: 260px;
+  }
+
+  &__search {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+
+    i { position: absolute; inset-inline-end: $space-3; top: 50%; transform: translateY(-50%); color: $color-sub; font-size: $fs-sm; }
+
+    input {
+      width: 100%;
+      background: $color-card;
+      border: 1px solid $color-line;
+      border-radius: $radius-sm;
+      padding: $space-2 + 0.0625rem $space-3;
+      padding-inline-end: 2.5rem;
+      font-size: $fs-sm;
+      &:focus { outline: none; border-color: $color-green; }
+    }
+  }
+
+  &__actions { @include flex(center, flex-end, $space-2); }
+}

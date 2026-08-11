@@ -1,0 +1,31 @@
+.stat-card {
+  @include card;
+  padding: $space-5;
+  @include flex(center, flex-start, $space-4);
+
+  &__icon {
+    width: 2.75rem; height: 2.75rem;
+    border-radius: $radius-md;
+    flex-shrink: 0;
+    @include flex(center, center);
+    font-size: $fs-lg;
+
+    &--green  { background: tint($color-green, .1);  color: $color-green; }
+    &--amber  { background: tint($color-amber, .1);  color: $color-amber; }
+    &--neutral{ background: $color-bg; border: 1px solid $color-line; color: $color-sub; }
+  }
+
+  &__body { flex: 1; min-width: 0; }
+  &__label { font-size: $fs-xs; color: $color-sub; }
+  &__value { font-size: $fs-xl; font-weight: 700; @include tnum; }
+
+  &__trend {
+    font-size: $fs-2xs;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: $radius-full;
+    color: $color-green;
+    background: tint($color-green, .1);
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,27 @@
+// ==========================================================================
+// App entry — 7-1-lite architecture
+// ==========================================================================
+
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+@import 'base/reset';
+@import 'base/typography';
+
+@import 'layout/app-shell';
+@import 'layout/topbar';
+@import 'layout/sidebar';
+
+@import 'components/button';
+@import 'components/card';
+@import 'components/badge';
+@import 'components/stat-card';
+@import 'components/table';
+@import 'components/pagination';
+@import 'components/filter-bar';
+@import 'components/form';
+@import 'components/tabs';
+@import 'components/dropdown';
+@import 'components/chart';
+
+@import 'pages/dashboard';

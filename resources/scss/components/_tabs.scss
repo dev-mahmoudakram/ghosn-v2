@@ -1,0 +1,24 @@
+.tabs {
+  border-bottom: 1px solid $color-line;
+  @include flex(center, flex-start, $space-1);
+  overflow-x: auto;
+  margin-bottom: $space-6;
+
+  &__link {
+    padding: $space-3 $space-4;
+    font-size: $fs-sm;
+    font-weight: 600;
+    color: $color-sub;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color .15s, border-color .15s;
+
+    &:hover { color: $color-ink; }
+
+    &.is-active {
+      color: $color-deep;
+      border-color: $color-green;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: $font-family-base;
+  color: $color-ink;
+  background: $color-bg;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1 { font-size: $fs-lg; font-weight: 700; }
+h2 { font-size: 1rem; font-weight: 700; }
+h3 { font-size: $fs-sm; font-weight: 700; }
+
+.text-sub  { color: $color-sub; }
+.text-deep { color: $color-deep; }
+.tnum      { @include tnum; }

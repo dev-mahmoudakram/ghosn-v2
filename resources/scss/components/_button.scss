@@ -1,0 +1,40 @@
+.btn {
+  @include flex(center, center, $space-2);
+  padding: $space-2 + 0.125rem $space-4;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color .15s, color .15s;
+  white-space: nowrap;
+
+  &--primary {
+    background: $color-green;
+    color: #fff;
+    box-shadow: $shadow-sm;
+    &:hover { background: $color-deep; }
+  }
+
+  &--outline {
+    background: $color-card;
+    border-color: $color-line;
+    color: $color-ink;
+    &:hover { background: $color-bg; }
+  }
+
+  &--ghost {
+    color: $color-sub;
+    padding: $space-2 $space-3;
+    &:hover { color: $color-ink; }
+  }
+
+  &--icon {
+    width: 2.25rem; height: 2.25rem;
+    padding: 0;
+    border: 1px solid $color-line;
+    background: $color-card;
+    color: $color-sub;
+    border-radius: $radius-sm;
+    &:hover { background: $color-bg; }
+  }
+}

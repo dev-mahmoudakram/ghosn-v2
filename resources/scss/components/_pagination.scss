@@ -1,0 +1,22 @@
+.pagination {
+  padding: $space-4;
+  background: rgba($color-bg, .3);
+  border-top: 1px solid $color-line;
+  @include flex(center, space-between);
+  font-size: $fs-xs;
+  color: $color-sub;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  &__pages { @include flex(center, flex-start, $space-2); }
+
+  &__btn {
+    width: 2rem; height: 2rem;
+    border-radius: $radius-sm;
+    border: 1px solid $color-line;
+    @include flex(center, center);
+
+    &:hover { background: #fff; }
+    &.is-active { background: $color-green; color: #fff; border-color: $color-green; }
+  }
+}

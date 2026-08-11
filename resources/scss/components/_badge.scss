@@ -1,0 +1,15 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: $fs-2xs;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: $radius-full;
+  white-space: nowrap;
+
+  &--success { color: $color-green; background: tint($color-green, .1); }
+  &--warning { color: $color-amber; background: tint($color-amber, .1); }
+  &--info    { color: $color-blue;  background: tint($color-blue, .1); }
+  &--danger  { color: $color-red;   background: tint($color-red, .1); }
+  &--neutral { color: $color-sub;   background: $color-bg; border: 1px solid $color-line; }
+}

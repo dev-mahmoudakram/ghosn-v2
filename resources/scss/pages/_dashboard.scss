@@ -1,0 +1,22 @@
+// Dashboard-only tweaks that don't belong in a shared component
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-bottom: $space-5;
+
+  @include bp(sm) { grid-template-columns: repeat(2, 1fr); }
+  @include bp(xl) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.dash-grid-12 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  margin-bottom: $space-5;
+
+  @include bp(xl) { grid-template-columns: repeat(12, 1fr); }
+
+  .col-8 { @include bp(xl) { grid-column: span 8; } }
+  .col-4 { @include bp(xl) { grid-column: span 4; } }
+}

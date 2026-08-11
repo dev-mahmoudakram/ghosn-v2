@@ -1,0 +1,62 @@
+// Table lives inside a `.card.card--flush`
+.table-wrap {
+  overflow-x: auto; // critical for 320px screens — never let the table break the shell
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  font-size: $fs-sm;
+  min-width: 640px; // forces horizontal scroll instead of column-crushing below this
+
+  thead tr {
+    font-size: $fs-2xs;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: $color-sub;
+    border-bottom: 1px solid $color-line;
+  }
+
+  th { text-align: start; font-weight: 500; padding: $space-3 $space-3; }
+  th:first-child, td:first-child { padding-inline-start: $space-5; }
+  th:last-child,  td:last-child  { padding-inline-end: $space-5; text-align: end; }
+
+  tbody tr {
+    border-bottom: 1px solid rgba($color-line, .7);
+    transition: background-color .15s;
+    &:hover { background: #f8faf8; }
+    &:last-child { border-bottom: none; }
+  }
+
+  td { padding: $space-3 + 0.125rem $space-3; vertical-align: middle; }
+}
+
+// Media cell — thumbnail + title/subtitle (product/nursery rows)
+.cell-media {
+  @include flex(center, flex-start, $space-3);
+
+  &__thumb {
+    width: 2.5rem; height: 2.5rem;
+    border-radius: $radius-sm;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: $color-bg;
+  }
+
+  &__title { font-weight: 600; }
+  &__subtitle { font-size: $fs-2xs; color: $color-sub; }
+}
+
+// Progress cell — label + % + bar (batch lifecycle stage)
+.cell-progress {
+  width: 8rem;
+
+  &__row { @include flex(center, space-between); font-size: 0.625rem; margin-bottom: 0.125rem; }
+  &__label { font-weight: 700; }
+  &__track { height: 6px; width: 100%; background: $color-line; border-radius: $radius-full; overflow: hidden; }
+  &__fill { height: 100%; border-radius: $radius-full; }
+
+  &--green  .cell-progress__label { color: $color-green; } &--green  .cell-progress__fill { background: $color-green; }
+  &--amber  .cell-progress__label { color: $color-amber; } &--amber  .cell-progress__fill { background: $color-amber; }
+  &--blue   .cell-progress__label { color: $color-blue; }  &--blue   .cell-progress__fill { background: $color-blue; }
+}

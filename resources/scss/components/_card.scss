@@ -1,0 +1,18 @@
+.card {
+  @include card;
+  padding: $space-5;
+
+  @include bp(md) { padding: $space-6; }
+
+  &__header {
+    @include flex(flex-start, space-between);
+    margin-bottom: $space-4;
+    gap: $space-3;
+  }
+
+  &__title { font-size: $fs-base; font-weight: 700; @include flex(center, flex-start, $space-2); }
+  &__subtitle { font-size: $fs-xs; color: $color-sub; margin-top: 0.125rem; }
+
+  // Table sits flush inside a card — kill the default padding for that variant
+  &--flush { padding: 0; }
+}

@@ -1,0 +1,130 @@
+// ==========================================================================
+// Sidebar — fixed 232px on desktop, off-canvas drawer below md
+// ==========================================================================
+
+.sidebar {
+  width: $sidebar-width;
+  background: $color-card;
+  border-inline-start: 1px solid $color-line;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+
+  // Mobile: off-canvas drawer, closed by default
+  position: fixed;
+  inset-block: $topbar-height 0;
+  inset-inline-start: 0;
+  transform: translateX(100%);
+  transition: transform .25s ease;
+  z-index: $z-sidebar-mobile;
+
+  [dir="ltr"] & { transform: translateX(-100%); }
+
+  &.is-open {
+    transform: translateX(0);
+  }
+
+  @include bp(md) {
+    position: static;
+    transform: none;
+    transition: none;
+  }
+
+  &__brand {
+    padding: $space-6 $space-5 $space-5;
+    @include flex(center, flex-start, $space-3);
+
+    &-icon {
+      width: 2.25rem; height: 2.25rem;
+      border-radius: $radius-md;
+      background: $color-deep;
+      color: #fff;
+      @include flex(center, center);
+    }
+
+    &-name  { font-weight: 700; font-size: $fs-sm; }
+    &-sub   { font-size: $fs-2xs; color: $color-sub; }
+  }
+
+  &__nav {
+    flex: 1;
+    padding: 0 $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__link {
+    @include flex(center, flex-start, $space-3);
+    padding: $space-2 + 0.125rem $space-3;
+    border-radius: $radius-sm;
+    font-size: $fs-sm;
+    color: $color-sub;
+    position: relative;
+    transition: background-color .15s;
+
+    i { width: 1rem; text-align: center; }
+
+    &:hover { background: $color-bg; }
+
+    &.is-active {
+      background: tint($color-green, .1);
+      color: $color-deep;
+      font-weight: 600;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        top: 50%; transform: translateY(-50%);
+        width: 4px; height: 1.25rem;
+        background: $color-green;
+        border-radius: $radius-full;
+      }
+    }
+  }
+
+  &__project {
+    padding: $space-6 $space-3 0;
+
+    &-label { font-size: $fs-2xs; text-transform: uppercase; letter-spacing: .05em; color: $color-sub; margin-bottom: $space-2; }
+
+    &-btn {
+      width: 100%;
+      @include flex(center, flex-start, $space-2);
+      padding: $space-2 $space-3;
+      border: 1px solid $color-line;
+      border-radius: $radius-sm;
+
+      span { flex: 1; font-size: $fs-sm; font-weight: 500; text-align: start; }
+    }
+  }
+
+  &__widget {
+    margin: $space-3;
+    padding: $space-4;
+    background: $color-bg;
+    border: 1px solid $color-line;
+    border-radius: $radius-md;
+
+    &-title { font-size: $fs-xs; font-weight: 600; margin-bottom: $space-1; }
+    &-track { height: 6px; background: $color-line; border-radius: $radius-full; overflow: hidden; margin-bottom: $space-1; }
+    &-fill  { height: 100%; background: $color-green; border-radius: $radius-full; }
+    &-caption { font-size: $fs-2xs; color: $color-sub; }
+  }
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: $topbar-height 0 0 0;
+  background: rgba(0, 0, 0, .3);
+  z-index: $z-backdrop;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+
+  &.is-visible { opacity: 1; pointer-events: auto; }
+
+  @include bp(md) { display: none; }
+}
